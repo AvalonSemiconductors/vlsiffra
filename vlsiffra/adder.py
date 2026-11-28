@@ -4,7 +4,7 @@ from amaranth import Elaboratable, Module, Signal, Const
 
 
 class AdderFramework(Elaboratable):
-    def __init__(self, bits=64, register_input=False, register_output=False, powered=False):
+    def __init__(self, bits=64, register_input=False, register_output=False, powered=False, carry_in=False):
         self.a = Signal(bits)
         self.b = Signal(bits)
         self.o = Signal(bits)
@@ -19,6 +19,7 @@ class AdderFramework(Elaboratable):
         self._bits = bits
         self._register_input = register_input
         self._register_output = register_output
+        self._carry_in = carry_in
 
     def elaborate(self, platform):
         self.m = m = Module()
@@ -42,7 +43,10 @@ class AdderFramework(Elaboratable):
         self._g = [Signal() for i in range(self._bits)]
 
         for i in range(self._bits):
-            self._generate_half_adder(a[i], b[i], self._p[i], self._g[i])
+            if(i == 0 and self._carry_in):
+                self._generate_full_adder(a[i], b[i], Const(1), self._p[i], self._g[i])
+            else:
+                self._generate_half_adder(a[i], b[i], self._p[i], self._g[i])
 
         # We need a copy of p
         p_tmp = [Signal() for i in range(self._bits)]
