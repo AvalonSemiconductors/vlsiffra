@@ -96,7 +96,7 @@ class GF180MCU3v3Process(Elaboratable):
         """ 2-input AND into both inputs of 2-input OR. """
 
         ao22gate = self._PoweredInstance(
-            "gf180mcu_as_sc_mcu7t3v3__aoi22_2",
+            "gf180mcu_as_sc_mcu7t3v3__ao22_2",
             i_A=a1,
             i_B=a2,
             i_C=b1,
